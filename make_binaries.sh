@@ -1,0 +1,3 @@
+g++ -static -static-libgcc -I ./gem5/include -o bin/matrix_multiplication src/matrix_multiplication.cpp ./gem5/util/m5/build/x86/out/libm5.a
+aarch64-linux-gnu-g++ -static -I ./gem5/include -o bin/matrix_multiplication_arm src/matrix_multiplication.cpp ./gem5/util/m5/build/arm64/out/libm5.a
+riscv64-linux-gnu-g++ -static -I ./gem5/include -o bin/matrix_multiplication_riscv src/matrix_multiplication.cpp ./gem5/util/m5/build/riscv/out/libm5.a
