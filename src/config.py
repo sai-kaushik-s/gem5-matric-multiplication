@@ -1,29 +1,3 @@
-# Copyright (c) 2021 The Regents of the University of California
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions are
-# met: redistributions of source code must retain the above copyright
-# notice, this list of conditions and the following disclaimer;
-# redistributions in binary form must reproduce the above copyright
-# notice, this list of conditions and the following disclaimer in the
-# documentation and/or other materials provided with the distribution;
-# neither the name of the copyright holders nor the names of its
-# contributors may be used to endorse or promote products derived from
-# this software without specific prior written permission.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-# OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-# DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-# THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
 from argparse import ArgumentParser
 
 import m5
@@ -36,17 +10,21 @@ from m5.objects import (
     SEWorkload,
     Process,
     Root,
-    # Import CPU models
     X86AtomicSimpleCPU,
     X86TimingSimpleCPU,
     X86O3CPU,
+    X86KvmCPU,
+    X86MinorCPU,
     RiscvAtomicSimpleCPU,
     RiscvTimingSimpleCPU,
     RiscvO3CPU,
+    RiscvKvmCPU,
+    RiscvMinorCPU,
     ArmAtomicSimpleCPU,
     ArmTimingSimpleCPU,
     ArmO3CPU,
-    # Import Memory models
+    ArmKvmCPU,
+    ArmMinorCPU,
     DDR3_1600_8x8,
     DDR3_2133_8x8,
     DDR4_2400_8x8,
@@ -225,16 +203,22 @@ cpu_types = {
         "atomic": X86AtomicSimpleCPU,
         "timing": X86TimingSimpleCPU,
         "o3": X86O3CPU,
+        "kvm": X86KvmCPU,
+        "minor": X86MinorCPU,
     },
     "riscv": {
         "atomic": RiscvAtomicSimpleCPU,
         "timing": RiscvTimingSimpleCPU,
         "o3": RiscvO3CPU,
+        "kvm": RiscvKvmCPU,
+        "minor": RiscvMinorCPU,
     },
     "arm": {
         "atomic": ArmAtomicSimpleCPU,
         "timing": ArmTimingSimpleCPU,
         "o3": ArmO3CPU,
+        "kvm": ArmKvmCPU,
+        "minor": ArmMinorCPU,
     },
 }
 

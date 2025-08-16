@@ -1,0 +1,35 @@
+{
+    "arm":{
+        "simSeconds":0.064525,
+        "cpi":1.454957,
+        "numInstructions":235315048.0,
+        "numCycles":90371532.0,
+        "l1iMissRate":0.000018,
+        "l1dMissRate":0.000076,
+        "l2MissRate":0.054246,
+        "memoryReads":2621.0,
+        "memoryWrites":95.0
+    },
+    "riscv":{
+        "simSeconds":0.093054,
+        "cpi":1.593256,
+        "numInstructions":313244187.0,
+        "numCycles":130327989.0,
+        "l1iMissRate":0.00001,
+        "l1dMissRate":0.000061,
+        "l2MissRate":0.046549,
+        "memoryReads":2591.0,
+        "memoryWrites":96.0
+    },
+    "x86":{
+        "simSeconds":0.091368,
+        "cpi":1.762635,
+        "numInstructions":278779667.0,
+        "numCycles":127967000.0,
+        "l1iMissRate":0.000015,
+        "l1dMissRate":0.000109,
+        "l2MissRate":0.09052,
+        "memoryReads":2748.0,
+        "memoryWrites":126.0
+    }
+}

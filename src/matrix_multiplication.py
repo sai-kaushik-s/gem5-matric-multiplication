@@ -46,7 +46,6 @@ parser.add_argument(
         "timing",
         "o3",
         "minor",
-        "kvm",
     ),
     required=True,
     help="The type of CPU to use. Default is atomic.",
@@ -216,8 +215,6 @@ elif args.cpu_type == "o3":
     cpuType = CPUTypes.O3
 elif args.cpu_type == "minor":
     cpuType = CPUTypes.MINOR
-elif args.cpu_type == "kvm":
-    cpuType = CPUTypes.KVM
 else:
     raise ValueError("Invalid CPU type specified.")
 processor = SimpleProcessor(cpu_type=cpuType, num_cores=numCores, isa=isa)

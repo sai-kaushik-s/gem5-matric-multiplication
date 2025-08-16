@@ -3,20 +3,20 @@
 clock_frequencies=("600MHz" "800MHz" "1GHz" "1.2GHz" "1.4GHz" "1.6GHz" "1.8GHz" "2GHz" "2.2GHz" "2.4GHz" "2.6GHz" "2.8GHz" "3GHz" "3.2GHz" "3.3GHz")
 memory_channels=("single-ddr3-1600" "single-ddr3-2133" "single-ddr4-2400" "dual-ddr3-1600" "dual-ddr3-2133" "dual-ddr4-2400")
 cache_hierarchies=("no-cache" "private-l1" "private-l1-private-l2" "private-l1-private-l2-walk" "private-l1-shared-l2")
-number_of_cores=(1 2 4 8)
+number_of_cores=(1 2 4 6 8)
 isas=("x86" "arm" "riscv")
-cpu_types=("timing" "atomic" "o3" "minor" "kvm")
+cpu_types=("timing" "atomic" "o3" "minor")
 
 GEM5_EXEC="./gem5/build/ALL/gem5.opt"
 CONFIG_SCRIPT="src/matrix_multiplication.py"
 BASE_OUTPUT_DIR="output"
 
-BASE_FREQ="1GHz"
+BASE_FREQ="1.4GHz"
 BASE_CORES=1
 BASE_CACHE="private-l1-private-l2"
-BASE_MEM="single-ddr3-1600"
+BASE_MEM="dual-ddr3-1600"
 BASE_ISA="x86"
-BASE_BINARY="bin/matrix_multiplication"
+BASE_BINARY="bin/matrix_multiplication.x86"
 BASE_TYPE="timing"
 
 mkdir -p "$BASE_OUTPUT_DIR"
@@ -100,11 +100,11 @@ echo "--- COMPLETE EXPERIMENT 5: VARYING CPU TYPE ---"
 echo "--- RUNNING EXPERIMENT 6: VARYING ISA ---"
 for isa in "${isas[@]}"; do
     if [ "$isa" == "arm" ]; then
-        BINARY="bin/matrix_multiplication_arm"
+        BINARY="bin/matrix_multiplication.arm"
     elif [ "$isa" == "riscv" ]; then
-        BINARY="bin/matrix_multiplication_riscv"
+        BINARY="bin/matrix_multiplication.riscv"
     else
-        BINARY="bin/matrix_multiplication"
+        BINARY="bin/matrix_multiplication.x86"
     fi
     if [ ! -f "$BINARY" ]; then
         echo "  WARNING: Binary for ${isa} not found at ${BINARY}. Skipping."
