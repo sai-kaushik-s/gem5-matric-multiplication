@@ -40,6 +40,5 @@
 # debug information files
 *.dwo
 
-output/
 gem5/
 .vscode/
